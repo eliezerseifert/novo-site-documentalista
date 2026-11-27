@@ -1,0 +1,9 @@
+---
+// src/pages/blog/consultas-veiculares-online-sem-ser-assinante.astro
+import ArticleView from '../../components/ArticleView.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'consultas-veiculares-online-sem-ser-assinante')!;
+---
+
+<ArticleView post={post} />

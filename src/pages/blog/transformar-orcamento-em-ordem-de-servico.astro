@@ -1,0 +1,9 @@
+---
+// src/pages/blog/transformar-orcamento-em-ordem-de-servico.astro
+import ArticleView from '../../components/ArticleView.astro';
+import { blogPosts } from '../../data/blogPosts';
+
+const post = blogPosts.find((p) => p.slug === 'transformar-orcamento-em-ordem-de-servico')!;
+---
+
+<ArticleView post={post} />

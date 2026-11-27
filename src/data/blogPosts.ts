@@ -16,6 +16,200 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 12,
+    slug: "transformar-orcamento-em-ordem-de-servico",
+    title: "Novidade no Documentalista: transforme um orçamento em Ordem de Serviço com um clique",
+    excerpt: "A área de Orçamentos foi repaginada e agora todo orçamento pode virar uma OS pelo botão Gerar OS, sem precisar digitar tudo de novo.",
+    category: "Novidades",
+    date: "27 de Novembro de 2026",
+    author: "DOCUMENTALISTA",
+    image: "/assets/images/blog/orcamento-gerar-os.png",
+    readTime: "4 min de leitura",
+    tags: ["Orçamento", "Ordem de Serviço", "Gerar OS", "Financeiro", "Novidades"],
+    content: `
+      <p class="lead">Você passa o orçamento ao cliente, ele aprova e, na hora de abrir a ordem de serviço, precisa digitar tudo outra vez. Isso acabou. No <strong>Documentalista</strong>, a área de <strong>Orçamentos</strong> foi repaginada e agora um orçamento pode virar uma <strong>OS</strong> com o botão <strong>Gerar OS</strong>.</p>
+
+      <h2>O que mudou na área de Orçamentos</h2>
+      <p>A tela de orçamento ganhou um visual mais limpo e organizado. Ao criar um orçamento, você informa:</p>
+      <ul>
+        <li><strong>Cliente</strong>, <strong>telefone</strong> e <strong>data</strong>;</li>
+        <li>Se o veículo é <strong>zero km</strong>, a <strong>placa</strong> e o <strong>indicador</strong>;</li>
+        <li>Uma <strong>observação</strong>, se precisar;</li>
+        <li>Os <strong>serviços</strong>, cada um com seus <strong>honorários</strong> e suas <strong>taxas</strong>, usando os botões <strong>Incluir serviço</strong> e <strong>Incluir taxa</strong>.</li>
+      </ul>
+      <p>O <strong>total</strong> do orçamento aparece na parte de baixo da tela. Para finalizar, use <strong>Criar</strong> ou <strong>Salvar e criar outro</strong>, quando tiver vários orçamentos para lançar em sequência.</p>
+
+      <h2>Como transformar o orçamento em OS</h2>
+      <h3>1. Abra o orçamento</h3>
+      <p>Entre em um orçamento que você já criou.</p>
+      <h3>2. Clique em Gerar OS</h3>
+      <p>Clicando no botão <strong>Gerar OS</strong>, o orçamento vira uma ordem de serviço, aproveitando as informações que você já preencheu.</p>
+      <h3>3. Cadastre o que estiver faltando</h3>
+      <p>Se o <strong>cliente</strong> e/ou o <strong>veículo</strong> do orçamento ainda não estiverem cadastrados no sistema, o Documentalista pede que você faça o cadastro antes de gerar a OS. Assim a OS nasce com os dados completos.</p>
+
+      <h2>E os orçamentos antigos?</h2>
+      <p>Os orçamentos criados antes da novidade também podem virar OS. É só entrar no orçamento e <strong>salvar sem alterar nada</strong>. Depois disso, o botão <strong>Gerar OS</strong> fica disponível.</p>
+
+      <h2>Vantagens para o escritório</h2>
+      <ul>
+        <li><strong>Menos retrabalho:</strong> o que foi orçado não precisa ser digitado de novo na OS;</li>
+        <li><strong>Menos erros:</strong> serviços e valores seguem do orçamento para a OS;</li>
+        <li><strong>Atendimento mais ágil:</strong> aprovou o orçamento, gera a OS e começa o processo;</li>
+        <li><strong>Cadastros em dia:</strong> o sistema avisa quando falta cadastrar o cliente ou o veículo.</li>
+      </ul>
+
+      <p>A novidade já está disponível para quem usa o <a href="https://www.documentalista.com.br/" title="Documentalista - Sistema para Despachantes de Veículos">Documentalista</a>. Abra um orçamento, clique em <strong>Gerar OS</strong> e ganhe tempo na rotina do escritório. Veja também como <a href="/blog/solicitar-e-digitalizar-documentos-na-ordem-de-servico" title="Solicitar e digitalizar documentos na Ordem de Serviço">solicitar e digitalizar documentos direto na Ordem de Serviço</a>.</p>
+    `
+  },
+  {
+    id: 11,
+    slug: "sistema-para-despachante-imobiliario-novo-nicho",
+    title: "Sistema para Despachante Imobiliário: o Documentalista chega a um novo nicho de atuação",
+    excerpt: "Esteira de crédito, regularização (REURB), certidões, escrituras e ITBI: conheça o Documentalista Imobiliário, o sistema online para despachantes e documentalistas imobiliários, com 15 dias grátis.",
+    category: "Novidades",
+    date: "27 de Novembro de 2026",
+    author: "DOCUMENTALISTA",
+    image: "/assets/images/blog/sistema-despachante-imobiliario.png",
+    readTime: "6 min de leitura",
+    tags: ["Despachante Imobiliário", "Documentalista Imobiliário", "REURB", "Esteira de Crédito", "Certidões", "Novidades"],
+    content: `
+      <p class="lead">O <strong>Documentalista</strong>, sistema que já é referência para despachantes de veículos, agora também atende um novo nicho: o <strong>despachante imobiliário</strong>. O <a href="https://imobiliario.documentalista.com.br" title="Sistema para Despachante Imobiliário - Documentalista">Documentalista Imobiliário</a> é um sistema online para organizar esteiras de crédito, regularização de imóveis (REURB), certidões, escrituras e demais processos de escritórios, correspondentes bancários e imobiliárias.</p>
+
+      <h2>Por que o despachante imobiliário precisa de um sistema</h2>
+      <p>Quem trabalha com documentação de imóveis lida com muitos prazos: prenotação no RGI, validade de certidões, ITBI, emolumentos, exigências do cartório. Quando isso fica em planilhas e em conversas de WhatsApp, o risco é perder um prazo, extraviar um documento ou não saber em que etapa está cada processo. A proposta do <a href="https://imobiliario.documentalista.com.br" title="Documentalista Imobiliário">Documentalista Imobiliário</a> é trocar as planilhas por uma plataforma online, com backup diário na nuvem, alertas e tudo em um só lugar.</p>
+
+      <h2>Para quem é</h2>
+      <ul>
+        <li>Despachantes imobiliários e documentalistas, autônomos ou escritórios;</li>
+        <li>Escritórios de regularização de imóveis;</li>
+        <li>Correspondentes bancários (Coban / Caixa Aqui);</li>
+        <li>Imobiliárias com setor interno de documentação, construtoras (pós-venda) e corretores parceiros.</li>
+      </ul>
+
+      <h2>O que o sistema faz</h2>
+
+      <h3>Clientes, imóveis e matrículas</h3>
+      <p>Cadastro de compradores, vendedores, corretores parceiros e imóveis, com CPF/CNPJ, estado civil e regime de bens. Cada imóvel fica vinculado ao número da matrícula, ao cartório (RI) e à inscrição municipal/IPTU, com busca e histórico de transações.</p>
+
+      <h3>Ordens de serviço e esteira de processos</h3>
+      <p>Ordens de serviço personalizadas por tipo de trâmite, com controle de prazos, ITBI, emolumentos, averbações de habite-se e etapas. Clientes, correspondentes e imobiliárias parceiras acompanham o status, e o cliente recebe um link seguro para digitalizar e enviar documentos pelo celular. É o mesmo princípio do recurso que apresentamos em <a href="/blog/solicitar-e-digitalizar-documentos-na-ordem-de-servico" title="Solicitar e digitalizar documentos na Ordem de Serviço">solicitar e digitalizar documentos na Ordem de Serviço</a>.</p>
+
+      <h3>Checklists, minutas, requerimentos e procurações em PDF</h3>
+      <p>Checklists para compra e venda, financiamento e usucapião, além de modelos de requerimentos ao RGI, declarações de residência e procurações. Os dados cadastrados preenchem os documentos automaticamente, e você imprime ou anexa direto à OS em PDF.</p>
+
+      <h3>Pastas digitais, recibos e protocolos</h3>
+      <p>Recibos e protocolos automáticos de entrada de documentos, protocolo de devolução de vias originais e uma pasta digital por processo, com o cliente enviando fotos e PDFs direto para ela.</p>
+
+      <h3>Financeiro de honorários e custas</h3>
+      <p>Controle de honorários, adiantamentos, repasses de emolumentos e taxas municipais, reembolso de taxas (ITBI, certidões), prestação de contas ao cliente e fechamento de caixa.</p>
+
+      <h3>Relatórios gerenciais</h3>
+      <p>Exportação em PDF e Excel de processos, clientes e faturamento, com filtros por cartório, tipo de processo (escritura, regularização, financiamento) e status.</p>
+
+      <h2>Especialidades atendidas</h2>
+      <ul>
+        <li><strong>Esteira de crédito imobiliário e correspondente bancário:</strong> da simulação e do checklist dos proponentes até a aprovação, a assinatura do contrato e o envio ao RGI;</li>
+        <li><strong>Regularização fundiária e urbana (REURB) e usucapião:</strong> gestão de processos de REURB, usucapião extrajudicial, averbações e habite-se;</li>
+        <li><strong>Certidões, matrículas e diligências:</strong> controle de CNDs, matrícula atualizada, prazos de validade e notas de exigência;</li>
+        <li><strong>Pós-venda imobiliário e escrituras:</strong> checklist de compra e venda, escrituras, RGI e guias de ITBI, para imobiliárias e construtoras.</li>
+      </ul>
+
+      <h2>Diligências que o escritório controla</h2>
+      <p>Escrituras e contratos; registro de imóveis (prenotações, exigências e averbações); guias de ITBI e IPTU; regularização e averbações (habite-se, desmembramento, unificação, averbação de obras e de estado civil); dossiê de certidões e due diligence (matrículas, ônus reais, CNDs fiscais, cíveis e trabalhistas); e financiamento habitacional (aprovação bancária e FGTS).</p>
+
+      <h2>Diferenciais</h2>
+      <ul>
+        <li><strong>Suporte com pessoas reais</strong>;</li>
+        <li><strong>Importação dos seus dados</strong> de outros softwares ou planilhas (clientes, imóveis e contatos);</li>
+        <li><strong>Treinamento gratuito</strong>, agendado com o suporte;</li>
+        <li><strong>Sem fidelidade</strong>, sem multa e sem taxa de cancelamento;</li>
+        <li><strong>Segurança:</strong> servidores em nuvem, SSL/TLS, backup diário e conformidade com a LGPD;</li>
+        <li><strong>Melhoria contínua</strong> com base nas sugestões dos usuários.</li>
+      </ul>
+
+      <h2>Planos e teste grátis</h2>
+      <p>Os planos variam conforme o tamanho da equipe: <strong>1 usuário</strong>, <strong>2 a 5 usuários</strong> e <strong>acima de 5 usuários</strong>, com opção mensal ou anual. O site informa preços <strong>a partir de R$ 59,90 por mês, sem fidelidade</strong>, e além da mensalidade não há custo adicional. Confira os valores atualizados em <a href="https://imobiliario.documentalista.com.br/#planos" title="Planos do Documentalista Imobiliário">imobiliario.documentalista.com.br</a>.</p>
+      <p>Você pode <a href="https://app.documentalista.com.br/register?type=p" title="Testar o Documentalista Imobiliário por 15 dias grátis">testar por 15 dias grátis</a>, sem cartão de crédito e com cancelamento livre.</p>
+
+      <h2>Complemente com consultas veiculares</h2>
+      <p>Muitos escritórios imobiliários também atendem clientes que compram ou vendem veículos. Para isso, o <a href="https://consultas.documentalista.com.br" title="Documentalista Consultas - Consulta de placa online">Documentalista Consultas</a> permite fazer consultas por placa (Laudo Completo, Gravame, Dados do Veículo e Código de Segurança) sem ser assinante. Leia mais em <a href="/blog/consultas-veiculares-online-sem-ser-assinante" title="Consultas veiculares online sem ser assinante">consultas veiculares online sem ser assinante</a>.</p>
+
+      <p>Se você atua com documentação imobiliária e quer trocar as planilhas por um sistema, conheça o <a href="https://imobiliario.documentalista.com.br" title="Sistema para Despachante Imobiliário">Documentalista Imobiliário</a>. Para despachantes de veículos, o <a href="https://www.documentalista.com.br/" title="Documentalista - Sistema para Despachantes de Veículos">Sistema Documentalista</a> segue à disposição.</p>
+    `
+  },
+  {
+    id: 10,
+    slug: "consultas-veiculares-online-sem-ser-assinante",
+    title: "Documentalista Consultas: faça consultas veiculares online sem ser assinante do sistema",
+    excerpt: "Laudo Completo, Gravame, Dados do Veículo e Código de Segurança do ATPV-e, direto pela placa, com pagamento por consulta via Pix ou cartão e sem mensalidade.",
+    category: "Novidades",
+    date: "27 de Novembro de 2026",
+    author: "DOCUMENTALISTA",
+    image: "/assets/images/blog/consultas-veiculares-documentalista.png",
+    readTime: "5 min de leitura",
+    tags: ["Consulta de Placa", "Laudo Veicular", "Gravame", "Código de Segurança", "ATPV-e", "Novidades"],
+    content: `
+      <p class="lead">Você não precisa ser assinante do <strong>Sistema Documentalista</strong> para consultar o histórico de um veículo. O novo site <a href="https://consultas.documentalista.com.br" title="Documentalista Consultas - Consulta de placa online">consultas.documentalista.com.br</a> permite fazer <strong>consultas veiculares avulsas</strong>: você digita a placa, escolhe a consulta, paga só por ela e recebe o resultado. Sem mensalidade e sem contrato.</p>
+
+      <h2>Para quem é o Documentalista Consultas</h2>
+      <ul>
+        <li><strong>Quem vai comprar um carro usado</strong> e quer saber a verdade sobre o veículo antes de pagar o sinal;</li>
+        <li><strong>Quem vai vender</strong> e quer mostrar ao comprador um relatório confiável;</li>
+        <li><strong>Lojistas e profissionais</strong> que fazem consultas de vez em quando e não precisam de um plano;</li>
+        <li><strong>Quem emitiu um ATPV-e</strong> e precisa do código de segurança do recibo digital.</li>
+      </ul>
+
+      <h2>Quais consultas estão disponíveis</h2>
+
+      <h3>Laudo Completo</h3>
+      <p>É a consulta mais completa: o histórico do veículo em um só relatório, com dezenas de checagens. Reúne restrições e bloqueios, roubo e furto, gravame e financiamento, registro de leilão, indício de sinistro, IPVA, licenciamento e multas, aceitação em seguradoras, preço de referência (FIPE), recall, dados do chassi, histórico de alertas e pendências judiciais do proprietário. Valor: <strong>R$ 49,90</strong> por consulta.</p>
+
+      <h3>Gravame</h3>
+      <p>Informa se o veículo tem <strong>gravame (financiamento) ativo</strong> e mostra o histórico de gravames, com o agente financeiro e a data do contrato. Comprar um carro financiado sem saber é um dos problemas mais comuns. Valor: <strong>R$ 16,90</strong> por consulta.</p>
+
+      <h3>Dados do Veículo</h3>
+      <p>Traz os dados do veículo e do proprietário na base nacional, com as restrições. Valor: <strong>R$ 12,00</strong> por consulta.</p>
+
+      <h3>Código de Segurança</h3>
+      <p>Informa o <strong>código de segurança do recibo digital (ATPV-e)</strong>. Veja também nosso artigo sobre <a href="/blog/atpv-e-o-que-e-e-como-emitir" title="ATPV-e: o que é e como emitir">o que é o ATPV-e e como emitir</a>. Valor: <strong>R$ 9,90</strong> por consulta.</p>
+
+      <p><em>Os valores acima eram os vigentes na publicação deste artigo e podem mudar. Confira sempre no site.</em></p>
+
+      <h2>Consulta gratuita dos dados básicos</h2>
+      <p>Antes de pagar qualquer coisa, ao digitar a placa você já vê de graça os dados básicos do veículo, como modelo, ano, cor e cidade. Serve para conferir se a placa corresponde ao carro anunciado.</p>
+
+      <h2>Como fazer uma consulta</h2>
+      <h3>1. Digite a placa e escolha a consulta</h3>
+      <p>Aceita o padrão Mercosul (ex.: ABC1D23) e o padrão antigo (ex.: ABC-1234). Você pode escolher mais de uma consulta e usar o carrinho.</p>
+      <h3>2. Pague com Pix ou cartão</h3>
+      <p>O pagamento é à vista, na própria tela, por Pix ou cartão de crédito. O Pix tem 5 minutos para ser pago e a confirmação aparece sozinha.</p>
+      <h3>3. Receba o resultado</h3>
+      <p>A consulta é feita assim que o pagamento é aprovado. O resultado fica em <strong>Minhas consultas</strong> e você recebe um aviso por e-mail. A maioria fica pronta em instantes; o Laudo Completo é processado em segundo plano e avisa por e-mail quando termina.</p>
+
+      <h2>Qual consulta escolher</h2>
+      <ul>
+        <li><strong>Vai comprar um usado?</strong> Faça o <strong>Laudo Completo</strong>. Ele mostra o que a vistoria visual não mostra: financiamento ativo, leilão, sinistro, débitos e roubo ou furto.</li>
+        <li><strong>Só quer saber se está financiado?</strong> A consulta de <strong>Gravame</strong> resolve.</li>
+        <li><strong>Precisa dos dados cadastrais e restrições?</strong> Use <strong>Dados do Veículo</strong>.</li>
+        <li><strong>Está concluindo uma transferência com ATPV-e?</strong> Consulte o <strong>Código de Segurança</strong>.</li>
+      </ul>
+
+      <h2>Garantia em caso de falha</h2>
+      <p>Se a consulta não puder ser feita por falha técnica ou porque a placa não foi encontrada, o valor pago vira <strong>crédito na sua conta</strong> e você é avisado. Se preferir o dinheiro de volta, basta falar com o suporte.</p>
+
+      <h2>Quais veículos podem ser consultados</h2>
+      <p>Carros, motos, caminhões, reboques e utilitários emplacados no Brasil.</p>
+
+      <h2>Um aviso importante</h2>
+      <p>O Documentalista Consultas é uma plataforma privada de checagem de dados veiculares. Não tem vínculo com o Detran, a Senatran ou outros órgãos públicos. As informações têm caráter informativo e vêm de fontes públicas e de parceiros especializados, e os dados são tratados conforme a LGPD.</p>
+
+      <h2>Quer ver como é o relatório?</h2>
+      <p>O site tem o botão <strong>Ver modelo</strong>, que abre um exemplo de cada relatório antes da compra. Acesse <a href="https://consultas.documentalista.com.br" title="Consulta de placa online - Documentalista Consultas">consultas.documentalista.com.br</a>, digite a placa e consulte antes de fechar negócio.</p>
+
+      <p>E se você é despachante e quer gerenciar ordens de serviço, clientes e financeiro em um só lugar, conheça o <a href="https://www.documentalista.com.br/" title="Documentalista - Sistema para Despachantes de Veículos">Sistema Documentalista</a>.</p>
+    `
+  },
+  {
     id: 9,
     slug: "solicitar-e-digitalizar-documentos-na-ordem-de-servico",
     title: "Novo recurso do Documentalista para captura de documentos: solicite, digitalize e aprove direto na Ordem de Serviço",
