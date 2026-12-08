@@ -291,7 +291,7 @@ import Button from '../components/Button.astro';
                     <h2>Conheça o <span class="video-highlight">Documentalista</span> em ação em <span class="video-highlight">poucos minutos</span></h2>
                     <p>Veja como é simples organizar ordens de serviço, documentos e financeiro do seu escritório em um só lugar.</p>
                 </div>
-                <div class="video-frame scroll-anim" data-video-id="VIDEO_ID">
+                <div class="video-frame scroll-anim" data-video-id="f5yWRVzLdUc">
                     <button type="button" class="video-cover" aria-label="Assistir ao vídeo de demonstração do Documentalista">
                         <img
                             src="/assets/images/video/capa-video-documentalista.jpg"
@@ -1283,7 +1283,7 @@ import Button from '../components/Button.astro';
         if (!cover) return;
         var frame = cover.closest('.video-frame');
         var id = frame && frame.getAttribute('data-video-id');
-        if (!id || id === 'VIDEO_ID') return;
+        if (!id) return;
         var iframe = document.createElement('iframe');
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
         iframe.title = 'Demonstração do sistema Documentalista';
