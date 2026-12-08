@@ -64,6 +64,12 @@ import Button from '../components/Button.astro';
                             </picture>
                         </div>
 
+                        <!-- Botão discreto: abre o vídeo em popup -->
+                        <button type="button" class="hero-video-btn" data-video-modal="f5yWRVzLdUc" aria-haspopup="dialog">
+                            <span class="hero-video-btn-icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                            <span class="hero-video-btn-text">Ver vídeo <small>1:50</small></span>
+                        </button>
+
                         <!-- Selo de Experiência -->
                         <div class="hero-experience-badge">
                             <div class="badge-icon-gold">
@@ -952,10 +958,149 @@ import Button from '../components/Button.astro';
                 </div>
             </div>
         </section>
+        <!-- Popup do vídeo -->
+        <dialog class="video-modal" id="video-modal" aria-label="Vídeo de demonstração do Documentalista">
+            <div class="video-modal-box">
+                <button type="button" class="video-modal-close" aria-label="Fechar vídeo"><i class="fa-solid fa-xmark"></i></button>
+                <div class="video-modal-player"></div>
+            </div>
+        </dialog>
     </main>
 </Layout>
 
 <style>
+    /* Botão discreto de vídeo no hero */
+    .hero-video-btn {
+        position: absolute;
+        left: 6%;
+        bottom: 4%;
+        z-index: 25;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.4rem 1rem 0.4rem 0.4rem;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(30, 102, 143, 0.08);
+        font: inherit;
+        color: var(--color-secondary);
+        cursor: pointer;
+        transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium);
+    }
+    .hero-video-btn:hover,
+    .hero-video-btn:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 32px -6px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(30, 102, 143, 0.16);
+    }
+    .hero-video-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    .hero-video-btn-icon {
+        position: relative;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        flex-shrink: 0;
+    }
+    .hero-video-btn-icon i { margin-left: 2px; }
+    .hero-video-btn-icon::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid rgba(var(--color-primary-rgb), 0.45);
+        animation: hero-video-ring 2.4s ease-out infinite;
+    }
+    @keyframes hero-video-ring {
+        0% { transform: scale(0.85); opacity: 1; }
+        100% { transform: scale(1.35); opacity: 0; }
+    }
+    .hero-video-btn-text {
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .hero-video-btn-text small {
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-left: 0.3rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hero-video-btn-icon::after { animation: none; }
+    }
+    @media (max-width: 768px) {
+        .hero-video-btn { left: 50%; bottom: 0; transform: translateX(-50%); }
+        .hero-video-btn:hover, .hero-video-btn:focus-visible { transform: translateX(-50%) translateY(-3px); }
+    }
+
+    /* Popup do vídeo */
+    .video-modal {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        height: fit-content;
+        width: min(1100px, 92vw, calc((100vh - 140px) * 16 / 9));
+        max-width: none;
+        max-height: none;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+    .video-modal::backdrop {
+        background: rgba(10, 25, 40, 0.78);
+        backdrop-filter: blur(4px);
+    }
+    .video-modal[open] { animation: video-modal-in 0.35s var(--ease-premium); }
+    @keyframes video-modal-in {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: none; }
+    }
+    .video-modal-box {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 20px;
+        background: #000;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+    /* o YouTube troca a div .video-modal-player pelo iframe */
+    .video-modal-player,
+    .video-modal-box :global(iframe) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+    .video-modal-close {
+        position: absolute;
+        top: -48px;
+        right: 0;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .video-modal-close:hover,
+    .video-modal-close:focus-visible { background: rgba(255, 255, 255, 0.3); }
+    @media (max-width: 640px) {
+        .video-modal-box, .video-modal-player, .video-modal-box :global(iframe) { border-radius: 12px; }
+    }
+
     /* Bloco de vídeo institucional */
     .video-section {
         padding: 3rem 0 4rem;
@@ -1009,18 +1154,25 @@ import Button from '../components/Button.astro';
         background: var(--color-secondary);
         box-shadow: 0 24px 60px rgba(var(--color-secondary-rgb), 0.22);
     }
-    /* iframe é criado via JS, sem o atributo de escopo do Astro */
+    /* Player criado via JS (sem o atributo de escopo do Astro) */
+    .video-frame { position: relative; }
+    .video-frame :global(.video-player),
     .video-frame :global(iframe) {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         border: 0;
         display: block;
     }
     .video-cover {
-        position: relative;
+        position: absolute;
+        inset: 0;
+        z-index: 2;
         display: block;
         width: 100%;
         height: 100%;
+        transition: opacity 0.4s ease, visibility 0.4s;
         padding: 0;
         border: 0;
         cursor: pointer;
@@ -1057,6 +1209,16 @@ import Button from '../components/Button.astro';
         transform: translate(-50%, -50%) scale(1.08);
         background: var(--color-secondary);
     }
+    /* Player pronto: o clique atravessa a capa e vai direto para o YouTube */
+    .video-frame.is-ready .video-cover { pointer-events: none; }
+    .video-frame.is-playing .video-cover { opacity: 0; visibility: hidden; }
+    .video-frame:hover .video-cover img { transform: scale(1.02); }
+    .video-frame:hover .video-play {
+        transform: translate(-50%, -50%) scale(1.08);
+        background: var(--color-secondary);
+    }
+    .video-cover.is-loading .video-play { animation: video-pulse 1s ease-in-out infinite; }
+    @keyframes video-pulse { 50% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.8; } }
     .video-cover:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; }
     @media (max-width: 640px) {
         .video-section { padding: 2rem 0 3rem; }
@@ -1277,21 +1439,205 @@ import Button from '../components/Button.astro';
 </style>
 
 <script is:inline>
-    // Vídeo institucional: carrega o player do YouTube só ao clicar na capa
-    document.addEventListener('click', function (e) {
-        var cover = e.target.closest && e.target.closest('.video-cover');
-        if (!cover) return;
-        var frame = cover.closest('.video-frame');
-        var id = frame && frame.getAttribute('data-video-id');
-        if (!id) return;
-        var iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
-        iframe.title = 'Demonstração do sistema Documentalista';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        iframe.allowFullscreen = true;
-        frame.replaceChildren(iframe);
-    });
+    // Popup do vídeo (botão discreto no hero)
+    (function () {
+        var apiPromise = null;
+        function loadYTApi() {
+            if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+            if (apiPromise) return apiPromise;
+            apiPromise = new Promise(function (resolve) {
+                var prev = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function () {
+                    if (typeof prev === 'function') prev();
+                    resolve(window.YT);
+                };
+                if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+                    var tag = document.createElement('script');
+                    tag.src = 'https://www.youtube.com/iframe_api';
+                    tag.async = true;
+                    document.head.appendChild(tag);
+                }
+            });
+            return apiPromise;
+        }
+
+        var player = null;
+
+        function getModal() { return document.getElementById('video-modal'); }
+
+        function closeModal() {
+            var modal = getModal();
+            if (player && player.destroy) { try { player.destroy(); } catch (e) {} }
+            player = null;
+            if (modal) {
+                modal.querySelector('.video-modal-box').replaceChildren(
+                    modal.querySelector('.video-modal-close'),
+                    Object.assign(document.createElement('div'), { className: 'video-modal-player' })
+                );
+                if (modal.open) modal.close();
+            }
+        }
+
+        function openModal(id) {
+            var modal = getModal();
+            if (!modal) return;
+            modal.showModal();
+            var holder = modal.querySelector('.video-modal-player');
+            loadYTApi().then(function (YT) {
+                if (!modal.open) return;
+                player = new YT.Player(holder, {
+                    host: 'https://www.youtube-nocookie.com',
+                    videoId: id,
+                    width: '100%',
+                    height: '100%',
+                    playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+                    events: {
+                        onReady: function (ev) {
+                            ev.target.unMute();
+                            ev.target.setVolume(100);
+                            ev.target.playVideo();
+                        },
+                        // Se o navegador (ex.: Safari) barrar o autoplay com som, o vídeo NÃO começa mudo:
+                        // fica parado com o botão de play do YouTube, e o clique nele toca com som.
+                        onAutoplayBlocked: function (ev) {
+                            ev.target.unMute();
+                        }
+                    }
+                });
+            });
+        }
+
+        // Pré-carrega a API ao passar o mouse no botão
+        ['pointerover', 'focusin', 'touchstart'].forEach(function (evt) {
+            document.addEventListener(evt, function (e) {
+                if (e.target.closest && e.target.closest('[data-video-modal]')) loadYTApi();
+            }, { passive: true });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest) return;
+            var btn = e.target.closest('[data-video-modal]');
+            if (btn) { openModal(btn.getAttribute('data-video-modal')); return; }
+
+            var modal = getModal();
+            if (!modal || !modal.open) return;
+            if (e.target.closest('.video-modal-close') || e.target === modal) { closeModal(); }
+        });
+
+        // Esc fecha o popup e para o vídeo
+        document.addEventListener('cancel', function (e) {
+            if (e.target && e.target.id === 'video-modal') { e.preventDefault(); closeModal(); }
+        }, true);
+    })();
+</script>
+
+<script is:inline>
+    // Vídeo institucional com capa personalizada.
+    // O player do YouTube é carregado por baixo da capa quando o bloco se aproxima da tela.
+    // Com o player pronto, a capa deixa o clique passar direto para o YouTube: assim o play
+    // é um clique real dentro do player e o vídeo toca COM SOM em qualquer navegador
+    // (inclusive Safari/iPhone). Quando o vídeo começa, a capa some.
+    (function () {
+        var apiPromise = null;
+        function loadYTApi() {
+            if (apiPromise) return apiPromise;
+            apiPromise = new Promise(function (resolve) {
+                if (window.YT && window.YT.Player) return resolve(window.YT);
+                var prev = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function () {
+                    if (typeof prev === 'function') prev();
+                    resolve(window.YT);
+                };
+                if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+                    var tag = document.createElement('script');
+                    tag.src = 'https://www.youtube.com/iframe_api';
+                    tag.async = true;
+                    document.head.appendChild(tag);
+                }
+            });
+            return apiPromise;
+        }
+
+        function setupFrame(frame) {
+            if (frame.dataset.ytInit) return;
+            frame.dataset.ytInit = '1';
+            var id = frame.getAttribute('data-video-id');
+            if (!id) return;
+            loadYTApi().then(function (YT) {
+                var holder = document.createElement('div');
+                holder.className = 'video-player';
+                frame.insertBefore(holder, frame.firstChild);
+                frame._ytPlayer = new YT.Player(holder, {
+                    host: 'https://www.youtube-nocookie.com',
+                    videoId: id,
+                    width: '100%',
+                    height: '100%',
+                    playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
+                    events: {
+                        onReady: function (ev) {
+                            frame.classList.add('is-ready');
+                            // Clique feito antes do player ficar pronto
+                            if (frame.dataset.pending) {
+                                ev.target.unMute();
+                                ev.target.playVideo();
+                            }
+                        },
+                        onStateChange: function (ev) {
+                            if (ev.data === YT.PlayerState.PLAYING || ev.data === YT.PlayerState.BUFFERING) {
+                                frame.classList.add('is-playing');
+                            }
+                        },
+                        // Clique antecipado barrado pelo navegador: não toca mudo. A capa já deixa o
+                        // clique passar para o player, e o próximo clique toca com som.
+                        onAutoplayBlocked: function (ev) {
+                            ev.target.unMute();
+                            var cover = frame.querySelector('.video-cover');
+                            if (cover) cover.classList.remove('is-loading');
+                        }
+                    }
+                });
+            });
+        }
+
+        function init() {
+            var frames = document.querySelectorAll('.video-frame[data-video-id]');
+            if (!frames.length) return;
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { setupFrame(en.target); io.unobserve(en.target); }
+                    });
+                }, { rootMargin: '800px 0px' });
+                frames.forEach(function (f) { io.observe(f); });
+            } else {
+                frames.forEach(setupFrame);
+            }
+        }
+
+        // Clique na capa antes do player estar pronto (conexão lenta)
+        document.addEventListener('click', function (e) {
+            var cover = e.target.closest && e.target.closest('.video-cover');
+            if (!cover) return;
+            var frame = cover.closest('.video-frame');
+            if (!frame) return;
+            frame.dataset.pending = '1';
+            cover.classList.add('is-loading');
+            setupFrame(frame);
+        });
+
+        // O clique que entra no iframe do YouTube tira o foco da página: mostra o "carregando"
+        window.addEventListener('blur', function () {
+            var el = document.activeElement;
+            if (el && el.tagName === 'IFRAME' && el.closest('.video-frame')) {
+                var cover = el.closest('.video-frame').querySelector('.video-cover');
+                if (cover) cover.classList.add('is-loading');
+            }
+        });
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+        document.addEventListener('astro:page-load', init);
+    })();
 </script>
 
 <script is:inline>
