@@ -13,6 +13,10 @@
                     <a href="https://www.instagram.com/sistemadocumentalista/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                     <a href="https://www.facebook.com/sistemadocumentalista" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                 </div>
+                <a href="https://br.trustpilot.com/review/documentalista.com.br" target="_blank" rel="noopener noreferrer" class="footer-trustpilot">
+                    <span class="footer-trustpilot-star" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+                    <span>Veja nossas avaliações na <strong>Trustpilot</strong></span>
+                </a>
             </div>
 
             <!-- Column 2: Links -->
@@ -70,7 +74,42 @@
     </div>
 </footer>
 
+<!-- TrustBox script -->
+<script is:inline type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+<!-- End TrustBox script -->
+
 <style>
+    .footer-trustpilot {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1rem;
+        padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+        border-radius: 9999px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        font-size: 0.8rem;
+        color: var(--color-secondary, #124A6E);
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+    .footer-trustpilot:hover {
+        border-color: #00b67a;
+        background: rgba(0, 182, 122, 0.08);
+        transform: translateY(-1px);
+    }
+    .footer-trustpilot-star {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        background: #00b67a;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        flex-shrink: 0;
+    }
     .footer-legal {
         display: flex;
         flex-direction: column;
