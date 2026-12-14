@@ -57,9 +57,9 @@ import Button from '../components/Button.astro';
                         <div class="image-wrapper" data-tilt data-tilt-max="5" data-tilt-speed="400"
                             data-tilt-perspective="1000">
                             <picture>
-                                <source media="(max-width: 768px)" srcset="/assets/images/Deskto-hero-documentalista-mobile.webp" type="image/webp">
-                                <source srcset="/assets/images/Deskto-hero-documentalista.webp" type="image/webp">
-                                <img src="/assets/images/Deskto-hero-documentalista.png"
+                                <source media="(max-width: 768px)" srcset="/assets/images/hero-documentalista-2026-mobile.webp" type="image/webp">
+                                <source srcset="/assets/images/hero-documentalista-2026.webp" type="image/webp">
+                                <img src="/assets/images/hero-documentalista-2026.png"
                                     alt="Software DOCUMENTALISTA - Sistema online para despachante de veículos e vistorias" width="800" height="533" fetchpriority="high" decoding="async">
                             </picture>
                         </div>
@@ -970,6 +970,13 @@ import Button from '../components/Button.astro';
 
 <style>
     /* Botão discreto de vídeo no hero */
+    /* Imagem da hero 20% maior (desktop) */
+    @media (min-width: 769px) {
+        .hero-visual .image-wrapper img {
+            transform: scale(1.26) translateZ(30px);
+        }
+    }
+
     .hero-video-btn {
         position: absolute;
         left: 6%;
